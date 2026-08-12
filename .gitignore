@@ -1,0 +1,5 @@
+# 私人檔案——絕不上傳到公開 repo（內含手機、地址等個資）
+*.pdf
+resume_text.txt
+page-*.png
+pdf_images/

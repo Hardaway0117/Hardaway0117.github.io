@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李奇｜後端工程師・AI-First Coding</title>
+<meta name="description" content="李奇 — 後端工程師（PHP／Laravel）。AI-First 工作流開發，Laravel 訂單管理後台作品已上線可展示，以測試與 CI 驅動開發。">
+<meta property="og:title" content="李奇｜後端工程師・AI-First Coding">
+<meta property="og:description" content="Laravel 作品已上線可展示｜以測試與 CI 驅動開發">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --border: #e2e8f0;
+    --chip-bg: #f1f5f9;
+    --hero-grad: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6d28d9 100%);
+    --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-soft: #312e81;
+      --border: #334155;
+      --chip-bg: #273449;
+      --hero-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+      --shadow: 0 1px 3px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── 導覽列 ── */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .inner {
+    max-width: 960px; margin: 0 auto; padding: .6rem 1.25rem;
+    display: flex; align-items: center; gap: 1.1rem; overflow-x: auto;
+  }
+  nav .brand { font-weight: 700; margin-right: auto; white-space: nowrap; color: var(--text); }
+  nav a.link { color: var(--muted); font-size: .92rem; white-space: nowrap; }
+  nav a.link:hover { color: var(--accent); text-decoration: none; }
+
+  /* ── Hero ── */
+  header {
+    background: var(--hero-grad);
+    color: #fff;
+    padding: 3.5rem 1.25rem 4.5rem;
+  }
+  .hero {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: center; gap: 2.2rem; flex-wrap: wrap;
+  }
+  .hero h1 { font-size: 2.1rem; letter-spacing: .06em; }
+  .hero h1 span { font-size: 1rem; font-weight: 400; opacity: .8; margin-left: .6rem; letter-spacing: .12em; }
+  .hero .role { font-size: 1.15rem; font-weight: 600; margin-top: .2rem; color: #e0e7ff; }
+  .hero .tagline { margin-top: .55rem; opacity: .92; max-width: 34em; }
+  .hero .meta { margin-top: .6rem; font-size: .92rem; opacity: .85; }
+  .hero .actions { margin-top: 1.2rem; display: flex; gap: .7rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: .55rem 1.25rem; border-radius: 999px;
+    font-size: .95rem; font-weight: 600; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-primary { background: #fff; color: #312e81; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+
+  /* ── 主要內容 ── */
+  main { max-width: 960px; margin: -2.2rem auto 0; padding: 0 1.25rem 3rem; }
+  section {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow); padding: 1.8rem 2rem; margin-bottom: 1.4rem;
+  }
+  h2 {
+    font-size: 1.3rem; margin-bottom: 1.1rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  h2::before {
+    content: ""; width: 5px; height: 1.15em; border-radius: 3px;
+    background: var(--accent); flex-shrink: 0;
+  }
+  .muted { color: var(--muted); }
+
+  /* AI-First 流程 */
+  .flow { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; align-items: center; }
+  .flow .step {
+    background: var(--accent-soft); color: var(--accent);
+    padding: .3rem .85rem; border-radius: 999px; font-size: .88rem; font-weight: 600;
+  }
+  .flow .arrow { color: var(--muted); font-size: .85rem; }
+
+  /* 技能卡片 */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.3rem;
+    background: var(--bg);
+  }
+  .card h3 { font-size: 1.02rem; margin-bottom: .5rem; color: var(--accent); }
+  .card ul { list-style: none; }
+  .card li { padding-left: 1.1em; position: relative; font-size: .93rem; margin-bottom: .3rem; }
+  .card li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  /* 作品 */
+  .project h3 { font-size: 1.12rem; margin-bottom: .3rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .9rem 0; }
+  .chip {
+    background: var(--chip-bg); border: 1px solid var(--border);
+    padding: .18rem .7rem; border-radius: 999px; font-size: .82rem; color: var(--muted);
+  }
+  .project .links { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-top: .8rem; font-weight: 600; }
+
+  /* 經歷時間軸 */
+  .timeline { list-style: none; border-left: 2px solid var(--border); margin-left: .4rem; padding-left: 1.4rem; }
+  .timeline > li { position: relative; padding-bottom: 1.2rem; }
+  .timeline > li::before {
+    content: ""; position: absolute; left: -1.83rem; top: .5em;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--accent); border: 2.5px solid var(--surface);
+  }
+  .timeline .period { font-size: .88rem; color: var(--muted); }
+  .timeline h3 { font-size: 1.05rem; }
+  .timeline ul { margin-top: .4rem; padding-left: 1.2rem; font-size: .94rem; }
+  .timeline ul li { margin-bottom: .25rem; }
+
+  /* 證照 */
+  .badges { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.4rem; }
+  .badges div { display: flex; gap: .6rem; align-items: baseline; font-size: .94rem; }
+  .badges .dot { color: var(--accent); }
+
+  /* 聯絡 */
+  .contact { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; font-size: 1rem; }
+  .contact a { font-weight: 600; }
+
+  footer { text-align: center; padding: 1.6rem 1rem 2.4rem; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 640px) {
+    .hero { justify-content: center; text-align: center; }
+    .hero .actions { justify-content: center; }
+    .grid, .badges { grid-template-columns: 1fr; }
+    section { padding: 1.4rem 1.2rem; }
+    header { padding: 2.5rem 1rem 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="brand">李奇</span>
+    <a class="link" href="#about">關於我</a>
+    <a class="link" href="#skills">技能</a>
+    <a class="link" href="#projects">作品</a>
+    <a class="link" href="#experience">經歷</a>
+    <a class="link" href="#certs">證照</a>
+    <a class="link" href="#contact">聯絡</a>
+  </div>
+</nav>
+
+<header>
+  <div class="hero">
+    <div>
+      <h1>李奇<span>LI CI</span></h1>
+      <div class="role">後端工程師・AI-First Coding</div>
+      <p class="tagline">Laravel 作品已上線可展示｜以測試與 CI 驅動開發。<br>AI 是產能放大器，品質由測試與 Code Review 把關。</p>
+      <div class="meta">📍 桃園市・對遠端工作有高度意願</div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://45.76.223.190.sslip.io" target="_blank" rel="noopener">🚀 看線上作品</a>
+        <a class="btn btn-ghost" href="https://github.com/Hardaway0117" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost js-mail" href="#contact">Email 聯絡</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <h2>關於我</h2>
+  <p>資訊管理背景的後端工程師，目前於 500 人以上製造業擔任 IT 全端工程師，負責 BPM 簽核系統設計（表單、MVC 流程、SQL Server 串接）與供應商平台 TGSP 的功能維護，熟悉後台系統的權限控管、簽核流程與資料一致性。</p>
+  <p style="margin-top:.7rem">以 AI-First 模式獨立完成一個已上線的 Laravel 訂單管理後台：需求拆解與技術決策由我主導，AI 產生程式初稿，我負責逐檔審查、補齊自動化測試並實際驗證後才上線。我相信 AI 是開發的放大器，工程師的價值在需求拆解、審查驗證與品質把關。</p>
+  <div class="flow">
+    <span class="step">需求拆解</span><span class="arrow">→</span>
+    <span class="step">AI 產初稿</span><span class="arrow">→</span>
+    <span class="step">人工審查</span><span class="arrow">→</span>
+    <span class="step">測試驗證</span><span class="arrow">→</span>
+    <span class="step">修正</span><span class="arrow">→</span>
+    <span class="step">上線</span>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>技能</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>後端開發</h3>
+      <ul>
+        <li>PHP／Laravel 13 — 獨立完成已上線作品</li>
+        <li>C#／ASP.NET Core MVC — 現職 BPM 系統實作</li>
+        <li>Python／Django — 基礎實作經驗</li>
+        <li>Sanctum REST API、Policy 角色權限</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>資料庫</h3>
+      <ul>
+        <li>SQL Server（現職）、MySQL、PostgreSQL</li>
+        <li>Migration 版本控制、索引設計</li>
+        <li>交易與行級鎖（lockForUpdate）庫存控管</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>DevOps／部署</h3>
+      <ul>
+        <li>Docker Compose、GitHub Actions CI</li>
+        <li>Linux VPS：nginx＋PHP-FPM＋MySQL</li>
+        <li>Let's Encrypt HTTPS、UFW 防火牆、fail2ban</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AI 協作</h3>
+      <ul>
+        <li>Claude／Codex CLI 多代理工作流</li>
+        <li>需求拆解 → AI 初稿 → 審查 → 測試 → 上線</li>
+        <li>Prompt 設計與 AI 產出品質把關</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="project">
+  <h2>代表作品</h2>
+  <h3>AI-First Order Admin — Laravel 13 訂單管理後台</h3>
+  <p class="muted">以 AI-First 工作流獨立完成的 SaaS 訂單管理系統，從開發、測試到 VPS 部署全程自主，已上線可實際操作。</p>
+  <div class="chips">
+    <span class="chip">Laravel 13</span>
+    <span class="chip">Sanctum REST API</span>
+    <span class="chip">角色權限（Policy）</span>
+    <span class="chip">訂單狀態機</span>
+    <span class="chip">行級鎖庫存控管</span>
+    <span class="chip">三語系 zh-TW／zh-CN／en</span>
+    <span class="chip">65 項 PHPUnit 測試</span>
+    <span class="chip">GitHub Actions CI</span>
+    <span class="chip">Docker Compose</span>
+    <span class="chip">VPS 部署（nginx／HTTPS／防火牆）</span>
+  </div>
+  <div class="links">
+    <a href="https://45.76.223.190.sslip.io" target="_blank" rel="noopener">🔗 線上展示（測試帳號見 README）</a>
+    <a href="https://github.com/Hardaway0117/ai-first-order-admin" target="_blank" rel="noopener">📂 原始碼 GitHub</a>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>工作經歷</h2>
+  <ul class="timeline">
+    <li>
+      <div class="period">2025/11 －現在</div>
+      <h3>IT 全端工程師｜電力機械器材製造業（500 人以上）</h3>
+      <ul>
+        <li>BPM 簽核系統設計與維運：表單 UI 設計、MVC 流程開發、SQL Server 串接；與需求單位協作，將公司辦法修訂落實為系統流程</li>
+        <li>供應商平台（TGSP）維護：依需求開發與調整功能、供應商 AD 帳號生命週期管理</li>
+        <li>帳號與資安日常維運：全公司 AD 帳號管理、伺服器安全紀錄控管、系統異常處理</li>
+      </ul>
+    </li>
+    <li>
+      <div class="period">2019/9 － 2025/7</div>
+      <h3>國立屏東大學｜資訊管理學系 學士</h3>
+    </li>
+  </ul>
+</section>
+
+<section id="certs">
+  <h2>證照與語言</h2>
+  <div class="badges">
+    <div><span class="dot">◆</span>TOEIC 745（可順暢閱讀英文技術文件）</div>
+    <div><span class="dot">◆</span>TQC+ 程式語言（C／Python）</div>
+    <div><span class="dot">◆</span>丙級電腦軟體設計技術士</div>
+    <div><span class="dot">◆</span>丙級國貿業務技術士</div>
+    <div><span class="dot">◆</span>丙級會計事務技術士</div>
+    <div><span class="dot">◆</span>丙級商業計算技術士</div>
+    <div><span class="dot">◆</span>語言：英文（中等）、日文（略懂）、台語（中等）</div>
+    <div><span class="dot">◆</span>打字：英打 60–75 WPM、中打 80–105 WPM</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>聯絡方式</h2>
+  <div class="contact">
+    <span>✉️ <a class="js-mail" data-full="1" href="#contact">hardaway5666 [at] gmail [dot] com</a></span>
+    <span>💻 <a href="https://github.com/Hardaway0117" target="_blank" rel="noopener">github.com/Hardaway0117</a></span>
+    <span>📍 桃園市（可遠端）</span>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 李奇（LI CI）・本站以 AI-First 工作流製作，部署於 GitHub Pages</footer>
+
+<script>
+/* 信箱防爬蟲：原始碼不含完整地址，由 JS 組合 */
+(function () {
+  var addr = ['hardaway', '5666'].join('') + '@' + ['gmail', 'com'].join('.');
+  document.querySelectorAll('.js-mail').forEach(function (el) {
+    el.setAttribute('href', 'mailto:' + addr);
+    if (el.dataset.full) el.textContent = addr;
+  });
+})();
+</script>
+</body>
+</html>
