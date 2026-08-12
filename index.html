@@ -134,18 +134,18 @@
     display: flex; flex-direction: column; gap: 15px;
   }
   .dots a {
-    width: 10px; height: 10px; border-radius: 50%; display: block; position: relative;
-    background: rgba(154, 165, 200, .3); border: 1px solid rgba(154, 165, 200, .55);
-    transition: transform .25s, background .25s, box-shadow .25s;
+    width: 30px; height: 30px; border-radius: 50%; display: block; position: relative;
+    background: rgba(154, 165, 200, .18); border: 2px solid rgba(154, 165, 200, .55);
+    transition: transform .25s, background .25s, box-shadow .25s, border-color .25s;
   }
-  .dots a:hover { background: rgba(199, 210, 254, .7); text-decoration: none; }
+  .dots a:hover { background: rgba(199, 210, 254, .45); text-decoration: none; }
   .dots a.active {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    border-color: transparent; transform: scale(1.35);
-    box-shadow: 0 0 12px rgba(139, 147, 255, .95);
+    border-color: transparent; transform: scale(1.2);
+    box-shadow: 0 0 16px rgba(139, 147, 255, .95);
   }
   .dots a::after {
-    content: attr(data-label); position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+    content: attr(data-label); position: absolute; left: 44px; top: 50%; transform: translateY(-50%);
     background: rgba(12, 16, 38, .92); border: 1px solid var(--line); border-radius: 8px;
     padding: .15rem .65rem; font-size: .8rem; color: var(--text); white-space: nowrap;
     opacity: 0; pointer-events: none; transition: opacity .2s;
@@ -352,9 +352,9 @@
       <a class="btn btn-ghost js-mail" href="#contact"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email 聯絡</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>65</b><span>項自動化測試</span></div>
+      <div class="stat"><b>79</b><span>項自動化測試</span></div>
       <div class="stat"><b>3</b><span>語系後台介面</span></div>
-      <div class="stat"><b>24/7</b><span>作品線上運行</span></div>
+      <div class="stat"><b>24/7</b><span>Demo 全天候在線可操作</span></div>
       <div class="stat"><b>100%</b><span>AI-First 工作流</span></div>
     </div>
   </div>
@@ -426,7 +426,9 @@
     <span class="chip">訂單狀態機</span>
     <span class="chip">行級鎖庫存控管</span>
     <span class="chip">三語系 zh-TW／zh-CN／en</span>
-    <span class="chip">65 項 PHPUnit 測試</span>
+    <span class="chip">營收趨勢圖表</span>
+    <span class="chip">CSV 匯出</span>
+    <span class="chip">79 項 PHPUnit 測試</span>
     <span class="chip">GitHub Actions CI</span>
     <span class="chip">Docker Compose</span>
     <span class="chip">VPS 部署（nginx／HTTPS／防火牆）</span>
@@ -435,12 +437,12 @@
     <figure class="shot">
       <div class="bar"><i></i><i></i><i></i></div>
       <img src="assets/demo-dashboard.jpg" alt="儀表板：商品、客戶、訂單統計與最久未處理訂單清單" loading="lazy" decoding="async" width="1366" height="820">
-      <figcaption>儀表板 — 營運統計與待處理訂單提醒</figcaption>
+      <figcaption>儀表板 — 近 30 日營收趨勢與訂單狀態分佈</figcaption>
     </figure>
     <figure class="shot">
       <div class="bar"><i></i><i></i><i></i></div>
       <img src="assets/demo-orders.jpg" alt="訂單管理：搜尋篩選、狀態標籤、分頁列表" loading="lazy" decoding="async" width="1366" height="820">
-      <figcaption>訂單管理 — 狀態機流轉、搜尋與分頁</figcaption>
+      <figcaption>訂單管理 — 狀態機流轉、搜尋篩選與 CSV 匯出</figcaption>
     </figure>
   </div>
   <div class="links">
@@ -524,15 +526,16 @@
     }
   }
 
-  /* 粉塵聚合：粒子從左側飛入卡片 */
-  function dustBurst(sec) {
+  /* 粉塵聚合：粒子從滑入方向飛入卡片（fromRight=true 時從右側飛入） */
+  function dustBurst(sec, fromRight) {
     if (reduced) return;
+    var sign = fromRight ? 1 : -1;
     for (var i = 0; i < 24; i++) {
       var p = document.createElement('span');
       p.className = 'dust';
       p.style.left = (4 + Math.random() * 88) + '%';
       p.style.top = (6 + Math.random() * 86) + '%';
-      p.style.setProperty('--dx', -(50 + Math.random() * 160).toFixed(0) + 'px');
+      p.style.setProperty('--dx', (sign * (50 + Math.random() * 160)).toFixed(0) + 'px');
       p.style.setProperty('--dy', ((Math.random() * 140 - 70) | 0) + 'px');
       p.style.setProperty('--d', (Math.random() * 0.35).toFixed(2) + 's');
       sec.appendChild(p);
@@ -549,14 +552,14 @@
 
   /* 區塊進入畫面時滑入；離開畫面後復位，下次再進入會重播 */
   var sections = document.querySelectorAll('main section');
-  var seen = new WeakSet();
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
         if (!e.target.classList.contains('in')) {
-          e.target.style.setProperty('--sx', dirDown ? '-58px' : '58px');
+          var fromRight = !dirDown;
+          e.target.style.setProperty('--sx', fromRight ? '58px' : '-58px');
           e.target.classList.add('in');
-          if (!seen.has(e.target)) { seen.add(e.target); dustBurst(e.target); }
+          dustBurst(e.target, fromRight);
         }
       } else {
         e.target.classList.remove('in');
@@ -577,7 +580,7 @@
         sec.classList.remove('in');
         sec.style.setProperty('--sx', goingDown ? '-58px' : '58px');
         void sec.offsetWidth;
-        requestAnimationFrame(function () { sec.classList.add('in'); dustBurst(sec); });
+        requestAnimationFrame(function () { sec.classList.add('in'); dustBurst(sec, !goingDown); });
       }
     });
   });
