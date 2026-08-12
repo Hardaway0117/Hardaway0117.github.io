@@ -3,3 +3,8 @@
 resume_text.txt
 page-*.png
 pdf_images/
+preview_*.png
+
+# 背景圖原始檔（網站用的壓縮版在 assets/）
+/2.jpg
+/22.jpg
