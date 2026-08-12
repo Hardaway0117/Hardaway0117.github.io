@@ -8,3 +8,6 @@ preview_*.png
 # 背景圖原始檔（網站用的壓縮版在 assets/）
 /2.jpg
 /22.jpg
+
+# GitHub 個人檔案 README（推到 Hardaway0117/Hardaway0117 專用，不屬於本站）
+/github-profile/
