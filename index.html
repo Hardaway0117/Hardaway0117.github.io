@@ -591,17 +591,21 @@
     var id = a.getAttribute('href').slice(1);
     (linkMap[id] = linkMap[id] || []).push(a);
   });
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        Object.keys(linkMap).forEach(function (k) {
-          linkMap[k].forEach(function (a) { a.classList.remove('active'); });
-        });
-        (linkMap[e.target.id] || []).forEach(function (a) { a.classList.add('active'); });
-      }
+  function setActive(id) {
+    Object.keys(linkMap).forEach(function (k) {
+      linkMap[k].forEach(function (a) { a.classList.toggle('active', k === id); });
     });
+  }
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
   }, { rootMargin: '-40% 0px -55% 0px' });
   sections.forEach(function (s) { spy.observe(s); });
+
+  /* 頁面捲到底時，最後一區進不了偵測中線，手動點亮它 */
+  var lastId = sections[sections.length - 1].id;
+  addEventListener('scroll', function () {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) setActive(lastId);
+  }, { passive: true });
 })();
 </script>
 </body>
