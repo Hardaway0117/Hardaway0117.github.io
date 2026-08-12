@@ -9,6 +9,8 @@
 <meta property="og:description" content="Laravel 作品已上線可展示｜以測試與 CI 驅動開發">
 <meta property="og:type" content="website">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%237c83ff"/><stop offset="1" stop-color="%23c084fc"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="%23090c1e"/><path d="M32 7l5.4 19.6L57 32l-19.6 5.4L32 57l-5.4-19.6L7 32l19.6-5.4z" fill="url(%23g)"/><circle cx="49" cy="13" r="3" fill="%23a5b4fc"/></svg>'>
+<link rel="preload" as="image" href="assets/bg-nebula.jpg">
+<link rel="preload" as="image" href="assets/bg-night.jpg">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
@@ -116,6 +118,41 @@
   }
   .btn-ghost:hover { border-color: #c7d2fe; background: rgba(99, 102, 241, .2); }
 
+  /* Hero 數據帶 */
+  .stats { margin-top: 2rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+  .stat {
+    background: rgba(12, 16, 38, .5); border: 1px solid rgba(148, 163, 255, .3);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px; padding: .55rem 1.15rem; min-width: 8.2rem;
+  }
+  .stat b { display: block; font-size: 1.35rem; font-weight: 800; color: #f1f4ff; line-height: 1.3; }
+  .stat span { font-size: .8rem; color: #aab4d9; }
+
+  /* 左側定位點 */
+  .dots {
+    position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 15;
+    display: flex; flex-direction: column; gap: 15px;
+  }
+  .dots a {
+    width: 10px; height: 10px; border-radius: 50%; display: block; position: relative;
+    background: rgba(154, 165, 200, .3); border: 1px solid rgba(154, 165, 200, .55);
+    transition: transform .25s, background .25s, box-shadow .25s;
+  }
+  .dots a:hover { background: rgba(199, 210, 254, .7); text-decoration: none; }
+  .dots a.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent; transform: scale(1.35);
+    box-shadow: 0 0 12px rgba(139, 147, 255, .95);
+  }
+  .dots a::after {
+    content: attr(data-label); position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+    background: rgba(12, 16, 38, .92); border: 1px solid var(--line); border-radius: 8px;
+    padding: .15rem .65rem; font-size: .8rem; color: var(--text); white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .dots a:hover::after { opacity: 1; }
+  @media (max-width: 980px) { .dots { display: none; } }
+
   /* 漂浮星塵 */
   .motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .mote {
@@ -148,11 +185,12 @@
   }
   @keyframes glide { 0% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
 
-  /* 區塊滑入（僅在支援 JS 時啟用，避免無 JS 看不到內容） */
-  .js main section { opacity: 0; transform: translateX(-58px); filter: blur(8px); }
+  /* 區塊滑入（僅在支援 JS 時啟用，避免無 JS 看不到內容）
+     --sx 由 JS 依捲動方向設定：往下捲從左滑入、往上捲從右滑入 */
+  .js main section { opacity: 0; transform: translateX(var(--sx, -58px)); will-change: opacity, transform; }
   .js main section.in {
-    opacity: 1; transform: none; filter: none;
-    transition: opacity .9s ease, transform .9s cubic-bezier(.22, 1, .36, 1), filter .9s ease;
+    opacity: 1; transform: none;
+    transition: opacity .85s ease, transform .85s cubic-bezier(.22, 1, .36, 1);
   }
 
   /* 粉塵聚合粒子 */
@@ -213,6 +251,29 @@
   .project .links { display: flex; gap: 1.6rem; flex-wrap: wrap; margin-top: .9rem; font-weight: 600; }
   .project .links a { display: inline-flex; align-items: center; gap: .4rem; }
 
+  /* 作品截圖（瀏覽器視窗外框） */
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.2rem; }
+  .shot {
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: rgba(10, 13, 32, .7);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .shot:hover {
+    transform: translateY(-5px) scale(1.01); border-color: rgba(165, 180, 252, .6);
+    box-shadow: 0 14px 40px rgba(88, 80, 236, .35);
+  }
+  .shot .bar {
+    display: flex; gap: 5px; padding: .5rem .7rem;
+    background: rgba(20, 25, 55, .85); border-bottom: 1px solid var(--line);
+  }
+  .shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(154, 165, 200, .45); }
+  .shot .bar i:first-child { background: rgba(248, 113, 113, .7); }
+  .shot .bar i:nth-child(2) { background: rgba(251, 191, 36, .7); }
+  .shot .bar i:nth-child(3) { background: rgba(74, 222, 128, .7); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: .5rem .9rem .65rem; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
+
   /* 經歷時間軸 */
   .timeline { list-style: none; border-left: 2px solid rgba(148, 163, 255, .3); margin-left: .4rem; padding-left: 1.5rem; }
   .timeline > li { position: relative; padding-bottom: 1.25rem; }
@@ -268,6 +329,15 @@
   </div>
 </nav>
 
+<div class="dots">
+  <a href="#about" data-label="關於我"></a>
+  <a href="#skills" data-label="技能"></a>
+  <a href="#projects" data-label="作品"></a>
+  <a href="#experience" data-label="經歷"></a>
+  <a href="#certs" data-label="證照"></a>
+  <a href="#contact" data-label="聯絡"></a>
+</div>
+
 <header>
   <div class="bg"></div>
   <div class="motes" aria-hidden="true"></div>
@@ -280,6 +350,12 @@
       <a class="btn btn-primary" href="https://45.76.223.190.sslip.io" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>看線上作品</a>
       <a class="btn btn-ghost" href="https://github.com/Hardaway0117" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a>
       <a class="btn btn-ghost js-mail" href="#contact"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email 聯絡</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>65</b><span>項自動化測試</span></div>
+      <div class="stat"><b>3</b><span>語系後台介面</span></div>
+      <div class="stat"><b>24/7</b><span>作品線上運行</span></div>
+      <div class="stat"><b>100%</b><span>AI-First 工作流</span></div>
     </div>
   </div>
 </header>
@@ -355,6 +431,18 @@
     <span class="chip">Docker Compose</span>
     <span class="chip">VPS 部署（nginx／HTTPS／防火牆）</span>
   </div>
+  <div class="shots">
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <img src="assets/demo-dashboard.jpg" alt="儀表板：商品、客戶、訂單統計與最久未處理訂單清單" loading="lazy" decoding="async" width="1366" height="820">
+      <figcaption>儀表板 — 營運統計與待處理訂單提醒</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <img src="assets/demo-orders.jpg" alt="訂單管理：搜尋篩選、狀態標籤、分頁列表" loading="lazy" decoding="async" width="1366" height="820">
+      <figcaption>訂單管理 — 狀態機流轉、搜尋與分頁</figcaption>
+    </figure>
+  </div>
   <div class="links">
     <a href="https://45.76.223.190.sslip.io" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>線上展示（測試帳號見 README）</a>
     <a href="https://github.com/Hardaway0117/ai-first-order-admin" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>原始碼 GitHub</a>
@@ -421,7 +509,7 @@
   /* Hero 漂浮星塵 */
   var motes = document.querySelector('.motes');
   if (motes && !reduced) {
-    for (var i = 0; i < 20; i++) {
+    for (var i = 0; i < 40; i++) {
       var m = document.createElement('span');
       m.className = 'mote';
       var s = 2 + Math.random() * 2.5;
@@ -452,43 +540,61 @@
     }
   }
 
-  /* 區塊進入畫面時滑入 */
+  /* 捲動方向偵測：往下捲從左滑入、往上捲從右滑入 */
+  var lastY = scrollY, dirDown = true;
+  addEventListener('scroll', function () {
+    if (Math.abs(scrollY - lastY) > 2) dirDown = scrollY > lastY;
+    lastY = scrollY;
+  }, { passive: true });
+
+  /* 區塊進入畫面時滑入；離開畫面後復位，下次再進入會重播 */
   var sections = document.querySelectorAll('main section');
   var seen = new WeakSet();
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting && !e.target.classList.contains('in')) {
-        e.target.classList.add('in');
-        if (!seen.has(e.target)) { seen.add(e.target); dustBurst(e.target); }
+      if (e.isIntersecting) {
+        if (!e.target.classList.contains('in')) {
+          e.target.style.setProperty('--sx', dirDown ? '-58px' : '58px');
+          e.target.classList.add('in');
+          if (!seen.has(e.target)) { seen.add(e.target); dustBurst(e.target); }
+        }
+      } else {
+        e.target.classList.remove('in');
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: [0, 0.12] });
   sections.forEach(function (s) { io.observe(s); });
 
-  /* 點頁籤：目標不在畫面中時重播滑入＋粉塵 */
-  document.querySelectorAll('nav a.link').forEach(function (a) {
+  /* 點頁籤或定位點：目標不在畫面中時重播滑入＋粉塵 */
+  document.querySelectorAll('nav a.link, .dots a').forEach(function (a) {
     a.addEventListener('click', function () {
       var sec = document.querySelector(a.getAttribute('href'));
       if (!sec || reduced) return;
+      var goingDown = sec.getBoundingClientRect().top > 0;
       var r = sec.getBoundingClientRect();
       var inView = r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.45;
       if (!inView) {
         sec.classList.remove('in');
+        sec.style.setProperty('--sx', goingDown ? '-58px' : '58px');
         void sec.offsetWidth;
         requestAnimationFrame(function () { sec.classList.add('in'); dustBurst(sec); });
       }
     });
   });
 
-  /* 導覽列目前位置高亮 */
-  var links = {};
-  document.querySelectorAll('nav a.link').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  /* 導覽列與左側定位點：目前位置高亮 */
+  var linkMap = {};
+  document.querySelectorAll('nav a.link, .dots a').forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    (linkMap[id] = linkMap[id] || []).push(a);
+  });
   var spy = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
-        Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
-        var l = links[e.target.id];
-        if (l) l.classList.add('active');
+        Object.keys(linkMap).forEach(function (k) {
+          linkMap[k].forEach(function (a) { a.classList.remove('active'); });
+        });
+        (linkMap[e.target.id] || []).forEach(function (a) { a.classList.add('active'); });
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
