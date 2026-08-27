@@ -312,6 +312,27 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js main section { opacity: 1; transform: none; filter: none; }
   }
+
+  /* ── 作品二：純後端 API 沒有畫面可截圖，改用「證據面板」呈現 ── */
+  .proj-sep { border: 0; border-top: 1px solid var(--line); margin: 2.4rem 0 1.9rem; }
+  .pf { padding: .95rem 1rem 1rem; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .pf-title { font-size: .82rem; color: var(--accent-2); margin-bottom: .8rem; }
+  .pf-setup { font-size: .74rem; color: var(--muted); margin-bottom: .75rem; line-height: 1.6; }
+  .pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .pf-col { border: 1px solid var(--line); border-radius: 9px; padding: .55rem .62rem; background: rgba(99, 102, 241, .07); }
+  .pf-h { font-size: .72rem; color: var(--muted); margin-bottom: .45rem; }
+  .pf-line { display: flex; justify-content: space-between; gap: .5rem; font-size: .715rem; line-height: 1.8; }
+  .pf-k { color: var(--muted); }
+  .pf-v { color: #a5b4fc; font-weight: 600; }
+  .pf-v.ok { color: #4ade80; }
+  .pf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; text-align: center; }
+  .pf-stat { border: 1px solid var(--line); border-radius: 9px; padding: .55rem .3rem; background: rgba(99, 102, 241, .07); }
+  .pf-n { font-size: 1.3rem; font-weight: 700; color: #a5b4fc; line-height: 1.2; }
+  .pf-n.ok { color: #4ade80; }
+  .pf-l { font-size: .67rem; color: var(--muted); margin-top: .2rem; }
+  .pf-foot { margin-top: .8rem; font-size: .735rem; color: var(--muted); line-height: 1.65; }
+  .pf-foot b { color: #4ade80; font-weight: 600; }
+  @media (max-width: 430px) { .pf-grid { grid-template-columns: 1fr; } .pf-stats { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
@@ -448,6 +469,69 @@
   <div class="links">
     <a href="https://45.76.223.190.sslip.io" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>線上展示（測試帳號見 README）</a>
     <a href="https://github.com/Hardaway0117/ai-first-order-admin" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>原始碼 GitHub</a>
+  </div>
+
+  <hr class="proj-sep">
+
+  <h3>Game Backend Platform — 併發安全的線上遊戲後端</h3>
+  <p class="muted">以 AI-First 工作流獨立完成的線上 RPG 後端核心：玩家、角色、錢包、商店購買與每日獎勵。功能刻意精簡，因為整個設計都繞著同一個問題打轉——當兩個請求在同一瞬間搶同一筆金幣，帳目還能不能是對的。</p>
+  <div class="chips">
+    <span class="chip">Java 21</span>
+    <span class="chip">Spring Boot 3.4</span>
+    <span class="chip">PostgreSQL 16</span>
+    <span class="chip">Redis 7</span>
+    <span class="chip">悲觀鎖（SELECT FOR UPDATE）</span>
+    <span class="chip">Idempotency Key 防重複扣款</span>
+    <span class="chip">資料庫唯一約束保證</span>
+    <span class="chip">Append-only 交易帳本</span>
+    <span class="chip">Flyway 版本化 Migration</span>
+    <span class="chip">77 項測試（36 單元＋41 整合）</span>
+    <span class="chip">Testcontainers 真實資料庫</span>
+    <span class="chip">GitHub Actions CI</span>
+    <span class="chip">Docker 多階段建置</span>
+  </div>
+  <div class="shots">
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="pf">
+        <div class="pf-title">同一張 Idempotency-Key，送出兩次</div>
+        <div class="pf-setup">模擬網路逾時後的自動重試：同一筆購買請求送兩次。</div>
+        <div class="pf-grid">
+          <div class="pf-col">
+            <div class="pf-h">第 1 次請求</div>
+            <div class="pf-line"><span class="pf-k">totalPriceGold</span><span class="pf-v">50</span></div>
+            <div class="pf-line"><span class="pf-k">balanceAfter</span><span class="pf-v">950</span></div>
+            <div class="pf-line"><span class="pf-k">replay</span><span class="pf-v">false</span></div>
+          </div>
+          <div class="pf-col">
+            <div class="pf-h">第 2 次請求</div>
+            <div class="pf-line"><span class="pf-k">totalPriceGold</span><span class="pf-v">50</span></div>
+            <div class="pf-line"><span class="pf-k">balanceAfter</span><span class="pf-v ok">950</span></div>
+            <div class="pf-line"><span class="pf-k">replay</span><span class="pf-v ok">true</span></div>
+          </div>
+        </div>
+        <div class="pf-foot">回傳<b>同一個 purchaseId</b>，資料庫只有 <b>1</b> 筆購買紀錄。金鑰存在購買紀錄上，靠 UNIQUE 約束在寫入當下判決，而不是先查再寫。</div>
+      </div>
+      <figcaption>冪等性 — 重送不會重複扣款</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="pf">
+        <div class="pf-title">10 條執行緒，同一瞬間搶同一個錢包</div>
+        <div class="pf-setup">錢包 1000 金，劍 800 金，十個請求用閘門同時起跑。</div>
+        <div class="pf-stats">
+          <div class="pf-stat"><div class="pf-n ok">1</div><div class="pf-l">成交</div></div>
+          <div class="pf-stat"><div class="pf-n">9</div><div class="pf-l">餘額不足</div></div>
+          <div class="pf-stat"><div class="pf-n ok">200</div><div class="pf-l">餘額</div></div>
+          <div class="pf-stat"><div class="pf-n ok">1</div><div class="pf-l">帳本筆數</div></div>
+        </div>
+        <div class="pf-foot">沒有列鎖的話，十條執行緒都讀到 1000、都認為買得起，餘額會變成<b>負數</b>。測試斷言的是不變量，不是哪條執行緒贏——那是在猜排程器。</div>
+      </div>
+      <figcaption>悲觀鎖 — 併發下餘額永不為負</figcaption>
+    </figure>
+  </div>
+  <div class="links">
+    <a href="https://github.com/Hardaway0117/game-backend-platform" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>原始碼 GitHub（含架構決策紀錄 ADR）</a>
   </div>
 </section>
 
@@ -606,6 +690,19 @@
   addEventListener('scroll', function () {
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) setActive(lastId);
   }, { passive: true });
+})();
+</script>
+
+<!-- 訪客計數：資料送到自己的 VPS，網頁上不顯示任何數字。
+     不使用 cookie；伺服器只保存雜湊值，不保存 IP。
+     想把自己排除，用該裝置開一次 https://hardaway0117.github.io/#nocount -->
+<script>
+(function () {
+  try {
+    if (location.hash === '#nocount') { localStorage.setItem('nc', '1'); }
+    if (localStorage.getItem('nc') === '1') { return; }
+  } catch (e) { /* 無痕模式讀不到 localStorage，照常計數 */ }
+  new Image().src = 'https://45.76.223.190.sslip.io/px.gif?r=' + Date.now();
 })();
 </script>
 </body>
