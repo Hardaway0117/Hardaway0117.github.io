@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>李奇｜後端工程師・AI-First Coding</title>
-<meta name="description" content="李奇 — 後端工程師（PHP／Laravel）。AI-First 工作流開發，Laravel 訂單管理後台作品已上線可展示，以測試與 CI 驅動開發。">
-<meta property="og:title" content="李奇｜後端工程師・AI-First Coding">
-<meta property="og:description" content="Laravel 作品已上線可展示｜以測試與 CI 驅動開發">
+<title>李奇｜Full-Stack Engineer・C# / .NET・Remote-friendly</title>
+<meta name="description" content="李奇 — 全端工程師（Full-Stack Engineer）。現職製造業 IT 全端：C# / ASP.NET Core MVC、SQL Server、企業內部系統與 API 整合。能獨立完成需求拆解、資料庫、後端 API 到前端介面的 End-to-End 開發，作品已上線可實際操作。對完全遠端工作有高度意願。">
+<meta property="og:title" content="李奇｜Full-Stack Engineer・C# / .NET・Remote-friendly">
+<meta property="og:description" content="C# / .NET・SQL・REST API 整合｜需求到前端 End-to-End 獨立交付｜作品已上線可操作｜Remote-friendly">
 <meta property="og:type" content="website">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%237c83ff"/><stop offset="1" stop-color="%23c084fc"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="%23090c1e"/><path d="M32 7l5.4 19.6L57 32l-19.6 5.4L32 57l-5.4-19.6L7 32l19.6-5.4z" fill="url(%23g)"/><circle cx="49" cy="13" r="3" fill="%23a5b4fc"/></svg>'>
 <link rel="preload" as="image" href="assets/bg-nebula.jpg">
@@ -90,7 +90,8 @@
   }
   @keyframes shine { 0% { background-position: 130% 0; } 100% { background-position: -90% 0; } }
   .hero h1 .en { font-size: .42em; font-weight: 500; letter-spacing: .22em; margin-left: .5em; }
-  .hero .role { font-size: 1.2rem; font-weight: 600; margin-top: .5rem; color: #c7d2fe; }
+  .hero .role { font-size: clamp(1rem, 3.4vw, 1.24rem); font-weight: 700; margin-top: .55rem; color: #c7d2fe; letter-spacing: .01em; text-wrap: balance; }
+  .hero .role .sep { color: #8b93ff; font-weight: 400; margin: 0 .15em; }
   .hero .tagline { margin-top: .7rem; max-width: 36em; color: #d5dcf5; text-shadow: 0 1px 8px rgba(7,10,28,.8); }
   .hero .meta { margin-top: .7rem; font-size: .93rem; color: #aab4d9; display: flex; align-items: center; gap: .4rem; }
   .hero .actions { margin-top: 1.5rem; display: flex; gap: .8rem; flex-wrap: wrap; }
@@ -213,9 +214,12 @@
     box-shadow: 0 0 12px rgba(139, 147, 255, .75);
   }
   .muted { color: var(--muted); }
+  section b { color: #c7d2fe; font-weight: 700; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9em; color: #a5b4fc; }
 
   /* AI-First 流程 */
-  .flow { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.05rem; align-items: center; }
+  .flow { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; align-items: center; }
+  .flow-label { margin-top: 1.25rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
   .flow .step {
     background: var(--chip); color: #c7d2fe;
     border: 1px solid rgba(139, 147, 255, .35);
@@ -234,7 +238,9 @@
     transform: translateY(-4px); border-color: rgba(165, 180, 252, .55);
     box-shadow: 0 10px 30px rgba(88, 80, 236, .28);
   }
+  .card.wide { grid-column: 1 / -1; }
   .card h3 { font-size: 1.03rem; margin-bottom: .55rem; color: #a5b4fc; }
+  .card .lv { font-size: .78rem; font-weight: 600; color: var(--muted); margin-left: .35em; }
   .card ul { list-style: none; }
   .card li { padding-left: 1.15em; position: relative; font-size: .93rem; margin-bottom: .32rem; }
   .card li::before { content: "▸"; position: absolute; left: 0; color: var(--accent-2); }
@@ -306,6 +312,9 @@
     .grid, .badges { grid-template-columns: 1fr; }
     section { padding: 1.5rem 1.25rem; }
     .hero .actions { gap: .6rem; }
+    /* 數據帶改 2×2 網格，避免 flex 換行後長短不一 */
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .stat { min-width: 0; padding: .55rem .85rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -364,19 +373,19 @@
   <div class="motes" aria-hidden="true"></div>
   <div class="hero">
     <h1>李奇<span class="en">LI CI</span></h1>
-    <div class="role">後端工程師・AI-First Coding</div>
-    <p class="tagline">Laravel 作品已上線可展示｜以測試與 CI 驅動開發。<br>AI 是產能放大器，品質由測試與 Code Review 把關。</p>
-    <div class="meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>桃園市・對遠端工作有高度意願</div>
+    <div class="role">Full-Stack Engineer<span class="sep">｜</span>C# / .NET・SQL・End-to-End 開發</div>
+    <p class="tagline">現職製造業 IT 全端工程師，具 C# / ASP.NET、SQL Server、企業內部系統與 API 整合經驗。<br>能從需求拆解、資料庫、後端 API 到前端介面完成 End-to-End 功能開發。<br>熟悉 AI-assisted development，以 AI 提升開發效率，並透過 Code Review、測試與實際驗證把關品質。</p>
+    <div class="meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>桃園市（UTC+8）・完全遠端／高度遠端優先</div>
     <div class="actions">
       <a class="btn btn-primary" href="https://45.76.223.190.sslip.io" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>看線上作品</a>
       <a class="btn btn-ghost" href="https://github.com/Hardaway0117" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a>
       <a class="btn btn-ghost js-mail" href="#contact"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email 聯絡</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>79</b><span>項自動化測試</span></div>
-      <div class="stat"><b>3</b><span>語系後台介面</span></div>
+      <div class="stat"><b>E2E</b><span>需求→資料庫→API→前端</span></div>
+      <div class="stat"><b>156</b><span>項自動化測試（2 件作品）</span></div>
       <div class="stat"><b>24/7</b><span>Demo 全天候在線可操作</span></div>
-      <div class="stat"><b>100%</b><span>AI-First 工作流</span></div>
+      <div class="stat"><b>3</b><span>語系響應式後台介面</span></div>
     </div>
   </div>
 </header>
@@ -385,8 +394,20 @@
 
 <section id="about">
   <h2>關於我</h2>
-  <p>資訊管理背景的後端工程師，目前於 500 人以上製造業擔任 IT 全端工程師，負責 BPM 簽核系統設計（表單、MVC 流程、SQL Server 串接）與供應商平台 TGSP 的功能維護，熟悉後台系統的權限控管、簽核流程與資料一致性。</p>
-  <p style="margin-top:.7rem">以 AI-First 模式獨立完成一個已上線的 Laravel 訂單管理後台：需求拆解與技術決策由我主導，AI 產生程式初稿，我負責逐檔審查、補齊自動化測試並實際驗證後才上線。我相信 AI 是開發的放大器，工程師的價值在需求拆解、審查驗證與品質把關。</p>
+  <p>現職於 500 人以上製造業擔任 <b>IT 全端工程師</b>，具 <b>C# / ASP.NET Core MVC</b>、<b>SQL Server</b>、企業內部系統與 <b>API 整合</b>經驗。負責 BPM 簽核系統的表單 UI 設計、MVC 流程開發與資料庫串接，以及供應商平台（TGSP）的功能開發與 AD 帳號生命週期整合；熟悉後台系統的權限控管、簽核流程與資料一致性。</p>
+  <p style="margin-top:.7rem">我習慣把一個需求從頭扛到尾：<b>跟需求單位釐清規則 → 設計資料表 → 寫後端 API → 做前端介面 → 自己 debug、補自動化測試、部署上線</b>，並把每個技術決策寫成文件。兩件個人作品都是這樣獨立完成的，含 Linux VPS 的架設與維運，全程遠端作業——我交付的是「能上線、能被追問、能被接手」的功能，不是半成品。</p>
+  <p style="margin-top:.7rem">開發流程上我採 AI-First：AI 負責產出程式初稿，但需求怎麼拆、資料表怎麼設計、哪裡會出錯，由我判斷；每一行進版的程式都經過我逐檔審查、補測試並實際跑過。AI 是效率工具，結果由我負責。</p>
+  <div class="flow-label">交付範圍 — END-TO-END</div>
+  <div class="flow">
+    <span class="step">需求拆解</span><span class="arrow">→</span>
+    <span class="step">資料庫設計</span><span class="arrow">→</span>
+    <span class="step">後端 API</span><span class="arrow">→</span>
+    <span class="step">前端介面</span><span class="arrow">→</span>
+    <span class="step">測試驗證</span><span class="arrow">→</span>
+    <span class="step">部署上線</span><span class="arrow">→</span>
+    <span class="step">文件整理</span>
+  </div>
+  <div class="flow-label">AI-FIRST 工作流</div>
   <div class="flow">
     <span class="step">需求拆解</span><span class="arrow">→</span>
     <span class="step">AI 產初稿</span><span class="arrow">→</span>
@@ -401,36 +422,64 @@
   <h2>技能</h2>
   <div class="grid">
     <div class="card">
-      <h3>後端開發</h3>
+      <h3>C# / ASP.NET Core / MVC</h3>
       <ul>
-        <li>PHP／Laravel 13 — 獨立完成已上線作品</li>
-        <li>C#／ASP.NET Core MVC — 現職 BPM 系統實作</li>
-        <li>Python／Django — 基礎實作經驗</li>
-        <li>Sanctum REST API、Policy 角色權限</li>
+        <li>ASP.NET Core MVC — 現職 BPM 簽核系統設計與開發</li>
+        <li>表單 UI、簽核流程狀態控管、例外排除</li>
+        <li>與需求單位協作，把公司辦法修訂落實成系統流程</li>
+        <li>Python／Django<span class="lv">（基礎）</span>、Java 21／Spring Boot<span class="lv">（個人作品）</span></li>
       </ul>
     </div>
     <div class="card">
-      <h3>資料庫</h3>
+      <h3>SQL Server / PostgreSQL / MySQL</h3>
       <ul>
-        <li>SQL Server（現職）、MySQL、PostgreSQL</li>
-        <li>Migration 版本控制、索引設計</li>
-        <li>交易與行級鎖（lockForUpdate）庫存控管</li>
+        <li>SQL Server（現職，SSMS）— 查詢撰寫、系統串接、日常維運</li>
+        <li>MySQL、PostgreSQL — Migration 版本控制、索引設計</li>
+        <li>交易與行級鎖（lockForUpdate／SELECT FOR UPDATE）控管庫存與餘額</li>
+        <li>資料一致性：唯一約束、狀態機、append-only 交易帳本</li>
       </ul>
     </div>
     <div class="card">
-      <h3>DevOps／部署</h3>
+      <h3>REST API / 系統整合</h3>
       <ul>
-        <li>Docker Compose、GitHub Actions CI</li>
-        <li>Linux VPS：nginx＋PHP-FPM＋MySQL</li>
+        <li>REST API 設計：資源路由、狀態碼、錯誤格式、分頁</li>
+        <li>Token 驗證（Sanctum）與 Policy 角色權限控管</li>
+        <li>企業內部系統整合：供應商平台 TGSP、AD 帳號生命週期</li>
+        <li>冪等性（Idempotency Key）防重複寫入</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>HTML / CSS / JavaScript / 響應式網頁</h3>
+      <ul>
+        <li>原生 JavaScript 互動實作 — <b>本站即為作品</b>，無框架、單檔部署</li>
+        <li>Responsive Design：Flexbox／CSS Grid、行動裝置斷點、跨裝置一致</li>
+        <li>Blade 元件＋Bootstrap 5＋Vite、Chart.js 圖表、三語系介面</li>
+        <li>無障礙：<code>prefers-reduced-motion</code>、<code>focus-visible</code>、語意化標籤</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Git / Docker / CI-CD / 部署</h3>
+      <ul>
+        <li>Git 分支與 PR 流程、GitHub Actions CI（push 即跑全部測試）</li>
+        <li>Docker Compose、Docker 多階段建置</li>
+        <li>Linux VPS 自行架設：nginx＋PHP-FPM＋MySQL</li>
         <li>Let's Encrypt HTTPS、UFW 防火牆、fail2ban</li>
       </ul>
     </div>
     <div class="card">
-      <h3>AI 協作</h3>
+      <h3>Laravel / PHP</h3>
       <ul>
-        <li>Claude／Codex CLI 多代理工作流</li>
-        <li>需求拆解 → AI 初稿 → 審查 → 測試 → 上線</li>
-        <li>Prompt 設計與 AI 產出品質把關</li>
+        <li>Laravel 13 — 獨立完成已上線的訂單管理後台</li>
+        <li>Eloquent ORM、Policy 權限、訂單狀態機、CSV 串流匯出</li>
+        <li>PHPUnit 79 項自動化測試</li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <h3>AI-Assisted Development</h3>
+      <ul>
+        <li>Claude Code／Codex CLI 多代理工作流</li>
+        <li>需求拆解與技術決策由我主導，AI 產初稿，我逐檔審查並補測試</li>
+        <li>Prompt 設計與 AI 產出品質把關；每個技術決策寫成文件（tech-decisions／ADR），可被面試官逐條追問</li>
       </ul>
     </div>
   </div>
@@ -439,16 +488,19 @@
 <section id="projects" class="project">
   <h2>代表作品</h2>
   <h3>AI-First Order Admin — Laravel 13 訂單管理後台</h3>
-  <p class="muted">以 AI-First 工作流獨立完成的 SaaS 訂單管理系統，從開發、測試到 VPS 部署全程自主，已上線可實際操作。</p>
+  <p class="muted">資料表設計、後端 API、前端介面、自動化測試到 VPS 部署，全部由我一個人完成的訂單管理系統，已上線可實際登入操作。開發流程採 AI-First：AI 產初稿，我逐檔審查並補測試後才進版。</p>
   <div class="chips">
     <span class="chip">Laravel 13</span>
+    <span class="chip">MySQL 資料表設計</span>
     <span class="chip">Sanctum REST API</span>
     <span class="chip">角色權限（Policy）</span>
     <span class="chip">訂單狀態機</span>
     <span class="chip">行級鎖庫存控管</span>
+    <span class="chip">Blade 元件＋Bootstrap 5 響應式介面</span>
+    <span class="chip">Chart.js 營收趨勢圖表</span>
+    <span class="chip">Vite 前端打包</span>
     <span class="chip">三語系 zh-TW／zh-CN／en</span>
-    <span class="chip">營收趨勢圖表</span>
-    <span class="chip">CSV 匯出</span>
+    <span class="chip">CSV 串流匯出</span>
     <span class="chip">79 項 PHPUnit 測試</span>
     <span class="chip">GitHub Actions CI</span>
     <span class="chip">Docker Compose</span>
@@ -533,6 +585,29 @@
   <div class="links">
     <a href="https://github.com/Hardaway0117/game-backend-platform" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>原始碼 GitHub（含架構決策紀錄 ADR）</a>
   </div>
+
+  <hr class="proj-sep">
+
+  <h3>個人履歷網站（本站）— 純手寫響應式單頁</h3>
+  <p class="muted">你正在看的這一頁就是作品本身：沒有框架、沒有 UI 套件，單一 HTML 檔內含全部 CSS 與原生 JavaScript，部署在 GitHub Pages。放在這裡是因為前端能力用講的沒有意義，直接讓你把瀏覽器視窗拉窄比較快。</p>
+  <div class="chips">
+    <span class="chip">HTML / CSS / 原生 JavaScript</span>
+    <span class="chip">Responsive Design</span>
+    <span class="chip">Flexbox / CSS Grid</span>
+    <span class="chip">Mobile 斷點（640px / 430px）</span>
+    <span class="chip">Cross-device Layout</span>
+    <span class="chip">clamp() 流體字級</span>
+    <span class="chip">IntersectionObserver 捲動互動</span>
+    <span class="chip">prefers-reduced-motion</span>
+    <span class="chip">focus-visible 鍵盤焦點</span>
+    <span class="chip">語意化標籤 / aria-hidden</span>
+    <span class="chip">圖片 lazy loading</span>
+    <span class="chip">自製 SVG 圖示（不用圖示字型）</span>
+    <span class="chip">GitHub Pages 部署</span>
+  </div>
+  <div class="links">
+    <a href="https://github.com/Hardaway0117/Hardaway0117.github.io" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>原始碼 GitHub</a>
+  </div>
 </section>
 
 <section id="experience">
@@ -542,8 +617,8 @@
       <div class="period">2025/11 －現在</div>
       <h3>IT 全端工程師｜電力機械器材製造業（500 人以上）</h3>
       <ul>
-        <li>BPM 簽核系統設計與維運：表單 UI 設計、MVC 流程開發、SQL Server 串接；與需求單位協作，將公司辦法修訂落實為系統流程</li>
-        <li>供應商平台（TGSP）維護：依需求開發與調整功能、供應商 AD 帳號生命週期管理</li>
+        <li>BPM 簽核系統設計與維運：<b>C# / ASP.NET Core MVC</b> 流程開發、表單 UI 設計、<b>SQL Server</b> 資料串接；與需求單位協作，將公司辦法修訂落實為系統流程</li>
+        <li>供應商平台（TGSP）維護與<b>系統整合</b>：依需求開發與調整功能、供應商 AD 帳號生命週期管理</li>
         <li>帳號與資安日常維運：全公司 AD 帳號管理、伺服器安全紀錄控管、系統異常處理</li>
       </ul>
     </li>
@@ -573,13 +648,13 @@
   <div class="contact">
     <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a class="js-mail" data-full="1" href="#contact">hardaway5666 [at] gmail [dot] com</a></span>
     <span><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><a href="https://github.com/Hardaway0117" target="_blank" rel="noopener">github.com/Hardaway0117</a></span>
-    <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>桃園市（希望遠端）</span>
+    <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>桃園市（UTC+8）・完全遠端／高度遠端優先</span>
   </div>
 </section>
 
 </main>
 
-<footer>© 2026 李奇（LI CI）・本站以 AI-First 工作流製作，部署於 GitHub Pages</footer>
+<footer>© 2026 李奇（LI CI）・本站為純手寫 HTML／CSS／原生 JavaScript，以 AI-First 工作流製作，部署於 GitHub Pages</footer>
 
 <script>
 (function () {
