@@ -6,4 +6,4 @@
 
 ## 代表作品
 
-- [AI-First Order Admin](https://github.com/Hardaway0117/ai-first-order-admin) — Laravel 13 訂單管理後台（[線上展示](https://45.76.223.190.sslip.io)）
+- [AI-First Order Admin](https://github.com/Hardaway0117/ai-first-order-admin) — Laravel 13 訂單管理後台
